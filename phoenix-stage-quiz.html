@@ -1,0 +1,139 @@
+<!-- Quiet Phoenix: PHOENIX STAGE QUIZ (one step at a time) -->
+<section id="phoenix-stage-quiz" class="qp-quiz-wrap">
+ <h2 class="qp-title">Phoenix Stage Quiz</h2>
+ <p class="qp-sub">Where are you in your rising journey?</p>
+ <form id="qpPhoenixForm" class="qp-form" novalidate>
+ <div class="qp-steps" aria-hidden="true">
+ <span class="dot active"></span><span class="dot"></span>
+ <span class="dot"></span><span class="dot"></span>
+ </div>
+ <fieldset class="qp-step active" aria-label="Question 1">
+ <legend>Right now, what best describes your overall energy?</legend>
+ <label class="qp-option"><input type="radio" name="q1" value="A"> Tired, tender, needing rest</label>
+ <label class="qp-option"><input type="radio" name="q1" value="B"> Hopeful sparks—ready to try again</label>
+ <label class="qp-option"><input type="radio" name="q1" value="C"> Building momentum and setting boundaries</label>
+ <label class="qp-option"><input type="radio" name="q1" value="D"> Confident, aligned, wanting to give back</label>
+ <button type="button" class="qp-next" data-next>Next</button>
+ </fieldset>
+ <fieldset class="qp-step" aria-label="Question 2">
+ <legend>What’s your biggest focus this month?</legend>
+ <label class="qp-option"><input type="radio" name="q2" value="A"> Healing and stabilizing my nervous system</label>
+ <label class="qp-option"><input type="radio" name="q2" value="B"> Starting new habits & small brave actions</label>
+ <label class="qp-option"><input type="radio" name="q2" value="C"> Consistency, boundaries, and self-trust</label>
+ <label class="qp-option"><input type="radio" name="q2" value="D"> Purpose, leadership, and service</label>
+ <div class="qp-nav">
+ <button type="button" class="qp-back" data-back>Back</button>
+ <button type="button" class="qp-next" data-next>Next</button>
+ </div>
+ </fieldset>
+ <fieldset class="qp-step" aria-label="Question 3">
+ <legend>How are relationships feeling?</legend>
+ <label class="qp-option"><input type="radio" name="q3" value="A"> I’m protecting my heart and rebuilding safety</label>
+ <label class="qp-option"><input type="radio" name="q3" value="B"> I’m opening up and practicing honest communication</lab <label class="qp-option"><input type="radio" name="q3" value="C"> I’m holding firm boundaries and choosing healthy dynami <label class="qp-option"><input type="radio" name="q3" value="D"> I’m thriving and inspiring others by example</label>
+ <div class="qp-nav">
+ <button type="button" class="qp-back" data-back>Back</button>
+ <button type="button" class="qp-next" data-next>Next</button>
+ </div>
+ </fieldset>
+ <fieldset class="qp-step" aria-label="Question 4">
+ <legend>Pick the statement that resonates most today:</legend>
+ <label class="qp-option"><input type="radio" name="q4" value="A"> I need gentleness, rest, and reassurance</label>
+ <label class="qp-option"><input type="radio" name="q4" value="B"> I’m lighting the spark—small steps, big courage</label> <label class="qp-option"><input type="radio" name="q4" value="C"> I’m rising—steady habits and self-respect</label>
+ <label class="qp-option"><input type="radio" name="q4" value="D"> I’m soaring—purposeful, generous, and free</label>
+ <div class="qp-nav">
+ <button type="button" class="qp-back" data-back>Back</button>
+ <button type="submit" class="qp-submit">See My Stage</button>
+ </div>
+ </fieldset>
+ </form>
+ <article id="qpPhoenixResult" class="qp-result" hidden aria-live="polite"></article>
+</section>
+<style>
+ .qp-quiz-wrap{max-width:720px;margin:0 auto;padding:24px;border-radius:16px;
+ background:linear-gradient(180deg,#201737 0%,#2b1f4b 100%);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+ .qp-title{margin:0 0 4px;font-size:2rem;letter-spacing:.4px}
+ .qp-sub{margin:0 0 16px;color:#d8cfff}
+ .qp-steps{display:flex;gap:8px;margin:8px 0 16px}
+ .dot{width:8px;height:8px;border-radius:50%;background:#6f5aa8;opacity:.5}
+ .dot.active{opacity:1;background:#a78bfa}
+ .qp-form fieldset{border:0;padding:0;margin:0}
+ .qp-step{display:none;animation:fade .25s ease}
+ .qp-step.active{display:block}
+ .qp-step legend{font-weight:700;margin:8px 0 12px}
+ .qp-option{display:block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+ padding:12px 14px;border-radius:12px;margin:8px 0;cursor:pointer}
+ .qp-option input{margin-right:10px;accent-color:#c084fc}
+ .qp-next,.qp-submit,.qp-back{appearance:none;border:0;border-radius:12px;padding:12px 18px;
+ font-weight:700;cursor:pointer}
+ .qp-next,.qp-submit{background:#7c5cff;color:#fff}
+ .qp-next:hover,.qp-submit:hover{background:#6a4fa3}
+ .qp-back{background:transparent;color:#d8cfff;border:1px solid rgba(255,255,255,.25)}
+ .qp-back:hover{background:rgba(255,255,255,.06)}
+ .qp-nav{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+ .qp-result{margin-top:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+ border-radius:14px;padding:18px}
+ .qp-result h3{margin:0 0 8px}
+ .qp-chip{display:inline-block;padding:4px 10px;border-radius:999px;
+ background:#1f2937;color:#fff;font-size:.8rem;margin:0 6px 0 0;border:1px solid rgba(255,255,255,.2)}
+ @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+ html{scroll-behavior:smooth}
+</style>
+<script>
+ (function(){
+ const form = document.getElementById('qpPhoenixForm');
+ const steps = Array.from(form.querySelectorAll('.qp-step'));
+ const dots = Array.from(form.parentElement.querySelectorAll('.dot'));
+ const resultEl = document.getElementById('qpPhoenixResult');
+ let i = 0;
+ function showStep(idx){
+ steps.forEach((s,j)=>s.classList.toggle('active', j===idx));
+ dots.forEach((d,j)=>d.classList.toggle('active', j<=idx));
+ steps[idx].scrollIntoView({behavior:'smooth', block:'start'});
+ }
+ function valid(idx){
+ const name = 'q' + (idx+1);
+ return !!form.querySelector(`input[name="${name}"]:checked`);
+ }
+ form.addEventListener('click', (e)=>{
+ if(e.target.matches('[data-next]')){
+ if(!valid(i)){ alert('Please choose an option to continue.'); return; }
+ i = Math.min(i+1, steps.length-1); showStep(i);
+ }
+ if(e.target.matches('[data-back]')){
+ i = Math.max(i-1, 0); showStep(i);
+ }
+ });
+ form.querySelectorAll('input[type="radio"]').forEach(r=>{
+ r.addEventListener('change', ()=>{
+ setTimeout(()=>{ if(i < steps.length-1){ i++; showStep(i); } }, 120);
+ });
+ });
+ form.addEventListener('submit', (e)=>{
+ e.preventDefault();
+ const counts = {A:0,B:0,C:0,D:0};
+ ['q1','q2','q3','q4'].forEach(n=>{
+ const v = (form.querySelector(`input[name="${n}"]:checked`)||{}).value;
+ if(v) counts[v]++;
+ });
+ const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+ const stages = {
+ A:{title:'EMBERS — Healing & Rest',chip:'Nurture',text:'You’re in a tender chapter. Slow down, refill your cup, and reb B:{title:'IGNITING — Awakening & Action',chip:'Courage',text:'Your spark is back. Keep it simple and steady—tiny brave  C:{title:'RISING — Boundaries & Self-Trust',chip:'Strength',text:'You’re building momentum with clarity and consistency D:{title:'SOARING — Purpose & Service',chip:'Shine',text:'You’re aligned and expansive. Share your gifts and lead with  };
+ const r = stages[top];
+ resultEl.innerHTML = `
+ <h3>${r.title} <span class="qp-chip">${r.chip}</span></h3>
+ <p>${r.text}</p>
+ <p><strong>Gemstones:</strong> ${r.gems}<br>
+ <strong>Try this:</strong> ${r.try}</p>
+ <div class="qp-nav">
+ <button type="button" class="qp-back" id="qpPhoenixRestart">Retake</button>
+ </div>
+ `;
+ resultEl.hidden = false;
+ form.hidden = true;
+ document.getElementById('qpPhoenixRestart').addEventListener('click', ()=>{
+ form.reset(); i = 0; showStep(i); form.hidden = false; resultEl.hidden = true;
+ });
+ });
+ showStep(0);
+ })();
+</script>
